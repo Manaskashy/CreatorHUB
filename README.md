@@ -1,97 +1,175 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# CreatorHub 🚀
 
-# Getting Started
+Welcome to **CreatorHub**, a premium React Native mobile application built as part of the Mobile Application Developer Assignment. 
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+CreatorHub is a complete social platform that integrates a **Social Feed** (with text + image uploads and post likes), **Real-Time 1-to-1 Chat** (with optimistic message sending states), and a **Digital Product Marketplace** (with product listing capabilities and mock purchase flows), fully backed by a scalable, clean, and decoupled serverless architecture using **Firebase**.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 📱 Feature Overview
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### 1. Robust Authentication & Session Persistence
+*   **Secure Sign Up & Login:** Clean forms with input validation for email format, password length, and name criteria.
+*   **Automatic Navigation:** Listens to Firebase Auth state updates globally, automatically routing to the main feed on login and the auth flow on sign out.
+*   **Persistent Sessions:** Users remain securely logged in when reopening the app, backed by native Firebase credentials store.
 
-```sh
-# Using npm
-npm start
+### 2. Social Feed
+*   **Real-time Stream:** Social posts load and refresh instantly without manual pulls, using Firestore `onSnapshot` queries.
+*   **Dynamic Media Uploads:** Users can write text and optionally select photos from their library using `react-native-image-picker`. Selected images are uploaded to **Firebase Storage** and embedded securely as rich media in posts.
+*   **Interactive Post Likes:** Real-time like counts with visual toggle feedbacks (filled heart vs outline heart) mapped to specific user UIDs.
 
-# OR using Yarn
-yarn start
+### 3. Real-Time One-to-One Chat
+*   **User Directory:** Automatically retrieves all other registered creators on the platform.
+*   **Deterministic Channels:** One-to-one channels are dynamically resolved using sorted participant UIDs, preventing duplicate chat rooms.
+*   **Optimistic Sending:** Messages appear instantly in the UI with a "Sending..." indicator and update to "Sent" (along with timestamp) the exact millisecond the transaction resolves on the backend.
+*   **Intelligent Keyboard Handling:** Clean `KeyboardAvoidingView` transitions to ensure inputs never cover text.
+
+### 4. Marketplace / Mini Product Module
+*   **Grid Marketplace:** Beautiful 2-column product display showing title, seller, and price.
+*   **Add Product:** Form allowing creators to list digital goods with a title, numeric price, and required product image.
+*   **Mock Purchases:** "Buy Now" checkout action that provides a responsive visual confirmation alert.
+
+---
+
+## 🛠️ Architecture & Folder Structure
+
+CreatorHub follows a strictly decoupled **MVVM-inspired service architecture**, isolating native styles and presentation layers from the core business logic.
+
+```
+src/
+├── components/          # Reusable, theme-aware visual components (Inputs, Buttons, Cards, etc.)
+├── config/              # Central configuration exports (Firebase client wrappers)
+├── hooks/               # Custom React hooks (forms management, triggers, onSnapshot subscribers)
+├── navigation/          # React Navigation stacks (Tab navigator, Auth flow, Screen stacks)
+├── screens/             # Presentation UI files (very thin, delegates logic to custom hooks)
+├── services/            # Pure data access functions (Firestore reads/writes, Storage uploads)
+├── store/               # Lightweight global state containers powered by Zustand
+├── theme/               # Global styling variables (COLORS, SPACING, RADIUS, FONTS)
+├── types/               # TypeScript interfaces (Post, Message, User, Product)
+└── utils/               # Formatting helper functions and common field validators
 ```
 
-## Step 2: Build and run your app
+### Key Technical Patterns
+1.  **Isolated Services:** Firebase imports are forbidden inside screens or hooks. All DB writes and storage transfers occur exclusively in the `services/` folder.
+2.  **State Management (Zustand):** No bloated state files or unnecessary prop-drilling. Screen variables use light Zustand stores for global synchronization.
+3.  **Thin UI Views:** Component screens perform zero computations. They call their corresponding custom hooks to retrieve state and handlers, keeping render methods readable and modular.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+---
 
-### Android
+## 🏗️ Database & Storage Design
 
-```sh
-# Using npm
-npm run android
+### Firestore Collections Schema
 
-# OR using Yarn
-yarn android
+```typescript
+// Users Collection: users/{uid}
+interface User {
+    uid: string;
+    name: string;
+    email: string;
+    photoURL: string | null;
+    createdAt: FieldValue;
+}
+
+// Social Posts Collection: posts/{postId}
+interface Post {
+    uid: string;
+    userName: string;
+    userPhoto: string | null;
+    text: string;
+    imageURL: string | null; // Download URL from Storage
+    likes: string[];         // Array of user UIDs who liked the post
+    createdAt: FieldValue;
+}
+
+// Deterministic Chats: chats/{chatId} where chatId = [uid1, uid2].sort().join('_')
+interface Chat {
+    participants: string[];
+    lastMessage: string;
+    lastUpdated: FieldValue;
+}
+
+// Chat Messages Subcollection: chats/{chatId}/messages/{messageId}
+interface Message {
+    senderId: string;
+    text: string;
+    createdAt: FieldValue;
+    status: 'sent' | 'sending';
+}
+
+// Product Marketplace: products/{productId}
+interface Product {
+    uid: string;
+    userName: string;
+    title: string;
+    price: number;
+    imageURL: string;        // Download URL from Storage
+    createdAt: FieldValue;
+}
 ```
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## 🚀 Getting Started
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### Prerequisites
+*   Node.js (>= 22.11.0)
+*   React Native Environment Setup (Android SDK / Xcode)
+*   CocoaPods (for iOS builds)
 
-```sh
-bundle install
-```
+### Installation Steps
 
-Then, and every time you update your native dependencies, run:
+1.  **Clone the Repository:**
+    ```bash
+    git clone <your-repo-link>
+    cd CreatorHub
+    ```
 
-```sh
-bundle exec pod install
-```
+2.  **Install Node Modules:**
+    ```bash
+    npm install
+    ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+3.  **iOS Native Setup (macOS only):**
+    ```bash
+    cd ios && pod install && cd ..
+    ```
 
-```sh
-# Using npm
-npm run ios
+4.  **Launch the Metro Dev Server:**
+    ```bash
+    npm start
+    ```
 
-# OR using Yarn
-yarn ios
-```
+5.  **Build and Run the Mobile Client:**
+    
+    *   **Android:**
+        ```bash
+        npm run android
+        ```
+    *   **iOS:**
+        ```bash
+        npm run ios
+        ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 🧪 Verification & Testing Flow
 
-## Step 3: Modify your app
+To easily test the application's real-time capabilities (Chat and Feed Likes):
+1.  **Register User A** on an emulator or device.
+2.  **Register User B** on another emulator/device (or utilize another sandbox account).
+3.  **Feed Post Test:** Have User A write a post with text and a photo. User B will immediately see the post pop up in their feed without pulling-to-refresh. Tap the heart icon; both users will instantly see the like count synchronize.
+4.  **Real-Time Chat Test:** Navigate to the "Shop/Chat" tab. Tap the contact list row to open a direct chat. Send a message: observe the optimistic "Sending..." indicator instantly resolving to a timestamp. Type a response from the second device to watch the conversation flow back and forth seamlessly.
+5.  **Marketplace Test:** Add a digital product complete with a price and description. See it populate the Shop grid automatically.
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 📝 Technologies Employed
+*   **React Native** (v0.85.3)
+*   **TypeScript** (v5.8.3)
+*   **Zustand** (v5.0.14) - Global client-side state
+*   **React Navigation** (v7.x) - Native fluid screens
+*   **React Native Vector Icons** (Ionicons)
+*   **React Native Image Picker** - Native media uploads
+*   **Firebase Authentication** - Session management
+*   **Firebase Firestore** - Real-time synchronized collections
+*   **Firebase Cloud Storage** - Fast media assets bucket hosting
