@@ -173,3 +173,22 @@ To easily test the application's real-time capabilities (Chat and Feed Likes):
 *   **Firebase Authentication** - Session management
 *   **Firebase Firestore** - Real-time synchronized collections
 *   **Firebase Cloud Storage** - Fast media assets bucket hosting
+
+---
+
+## 📸 App Screenshots
+
+| Login Screen | Social Feed | Marketplace |
+|:---:|:---:|:---:|
+| ![Login Screen](Screenshot_1780405206.png) | ![Social Feed](Screenshot_1780405763.png) | ![Marketplace](Screenshot_1780405775.png) |
+
+| Messages List | Real-Time Chat | Secure Checkout |
+|:---:|:---:|:---:|
+| ![Messages List](Screenshot_1780405772-1.png) | ![Real-Time Chat](Screenshot_1780405769.png) | ![Secure Checkout](Screenshot_1780405779.png) |
+
+| Order Confirmation |
+|:---:|
+| ![Order Placed Confirmation](Screenshot_1780405816.png) |
+
+
+
