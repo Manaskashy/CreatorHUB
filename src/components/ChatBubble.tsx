@@ -30,8 +30,8 @@ const ChatBubble: React.FC<ChatBubbleProps> = ({ message, isSender }) => {
 
 const styles = StyleSheet.create({
     container: {
-        marginVertical: SPACING.xs,
-        maxWidth: '75%',
+        marginVertical: 6,
+        maxWidth: '78%',
     },
     senderContainer: {
         alignSelf: 'flex-end',
@@ -42,25 +42,22 @@ const styles = StyleSheet.create({
         alignItems: 'flex-start',
     },
     bubble: {
-        borderRadius: RADIUS.md,
+        borderRadius: RADIUS.md + 2,
         paddingHorizontal: SPACING.md,
         paddingVertical: SPACING.sm,
-        shadowColor: COLORS.black,
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 1,
-        elevation: 1,
     },
     senderBubble: {
         backgroundColor: COLORS.primary,
         borderBottomRightRadius: 2,
     },
     receiverBubble: {
-        backgroundColor: '#F0F0F0',
+        backgroundColor: COLORS.surfaceSecondary,
         borderBottomLeftRadius: 2,
+        borderWidth: 1,
+        borderColor: COLORS.border,
     },
     text: {
-        fontSize: FONT_SIZE.md,
+        fontSize: FONT_SIZE.md - 1,
         lineHeight: 20,
     },
     senderText: {
@@ -70,17 +67,19 @@ const styles = StyleSheet.create({
         color: COLORS.text,
     },
     metaContainer: {
-        marginTop: 2,
+        marginTop: 4,
         paddingHorizontal: 4,
     },
     timestampText: {
         fontSize: 10,
         color: COLORS.textSecondary,
+        fontWeight: '500',
     },
     statusText: {
         fontSize: 10,
-        color: COLORS.primary,
+        color: COLORS.primaryLight,
         fontStyle: 'italic',
+        fontWeight: '500',
     },
 });
 

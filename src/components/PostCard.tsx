@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { Post } from '../types/feed.types';
-import { COLORS, FONT_SIZE, RADIUS, SPACING } from '../theme';
+import { COLORS, FONT_SIZE, RADIUS, SPACING, SHADOWS } from '../theme';
 import { formatTime } from '../utils/formatTime';
 
 interface PostCardProps {
@@ -43,19 +43,23 @@ const PostCard: React.FC<PostCardProps> = ({ post, currentUserId, onLike }) => {
             <Text style={styles.postText}>{post.text}</Text>
 
             {post.imageURL && (
-                <Image source={{ uri: post.imageURL }} style={styles.postImage} resizeMode="cover" />
+                <View style={styles.imageContainer}>
+                    <Image source={{ uri: post.imageURL }} style={styles.postImage} resizeMode="cover" />
+                </View>
             )}
 
             {/* Footer / Actions */}
             <View style={styles.footer}>
                 <TouchableOpacity 
-                    style={styles.actionButton} 
+                    style={[styles.actionButton, isLiked && styles.likedActionButton]} 
                     onPress={() => onLike(post.id)}
                     activeOpacity={0.7}
+                    accessibilityRole="button"
+                    accessibilityLabel={isLiked ? `Liked. Total likes: ${likeCount}` : `Like post. Total likes: ${likeCount}`}
                 >
                     <Icon 
                         name={isLiked ? 'heart' : 'heart-outline'} 
-                        size={22} 
+                        size={20} 
                         color={isLiked ? COLORS.error : COLORS.textSecondary} 
                     />
                     <Text style={[styles.actionText, isLiked && styles.likedText]}>
@@ -69,40 +73,42 @@ const PostCard: React.FC<PostCardProps> = ({ post, currentUserId, onLike }) => {
 
 const styles = StyleSheet.create({
     card: {
-        backgroundColor: COLORS.white,
-        borderRadius: RADIUS.md,
-        padding: SPACING.md,
+        backgroundColor: COLORS.surface,
+        borderRadius: RADIUS.lg,
+        padding: SPACING.md + 2,
         marginBottom: SPACING.md,
-        shadowColor: COLORS.black,
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.1,
-        shadowRadius: 2,
-        elevation: 2,
+        borderWidth: 1,
+        borderColor: COLORS.border,
+        ...SHADOWS.soft,
     },
     header: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginBottom: SPACING.sm,
+        marginBottom: SPACING.sm + 2,
     },
     avatarContainer: {
-        marginRight: SPACING.sm,
+        marginRight: SPACING.sm + 2,
     },
     avatar: {
-        width: 40,
-        height: 40,
+        width: 44,
+        height: 44,
         borderRadius: RADIUS.full,
+        borderWidth: 2,
+        borderColor: COLORS.primaryLight,
     },
     avatarPlaceholder: {
-        width: 40,
-        height: 40,
+        width: 44,
+        height: 44,
         borderRadius: RADIUS.full,
         backgroundColor: COLORS.primary,
         justifyContent: 'center',
         alignItems: 'center',
+        borderWidth: 2,
+        borderColor: COLORS.primaryLight,
     },
     avatarText: {
         color: COLORS.white,
-        fontSize: FONT_SIZE.sm,
+        fontSize: FONT_SIZE.sm + 1,
         fontWeight: 'bold',
     },
     headerText: {
@@ -110,8 +116,9 @@ const styles = StyleSheet.create({
     },
     userName: {
         fontSize: FONT_SIZE.md,
-        fontWeight: '600',
+        fontWeight: '700',
         color: COLORS.text,
+        letterSpacing: 0.2,
     },
     timestamp: {
         fontSize: FONT_SIZE.xs,
@@ -119,36 +126,48 @@ const styles = StyleSheet.create({
         marginTop: 2,
     },
     postText: {
-        fontSize: FONT_SIZE.md,
+        fontSize: FONT_SIZE.md - 1,
         color: COLORS.text,
         lineHeight: 22,
-        marginBottom: SPACING.sm,
+        marginBottom: SPACING.md,
+        fontWeight: '400',
+    },
+    imageContainer: {
+        borderRadius: RADIUS.md,
+        overflow: 'hidden',
+        borderWidth: 1,
+        borderColor: COLORS.border,
+        marginBottom: SPACING.md,
     },
     postImage: {
         width: '100%',
-        height: 200,
-        borderRadius: RADIUS.sm,
-        marginBottom: SPACING.sm,
+        height: 220,
     },
     footer: {
         borderTopWidth: 1,
         borderTopColor: COLORS.border,
-        paddingTop: SPACING.sm,
+        paddingTop: SPACING.sm + 2,
         flexDirection: 'row',
     },
     actionButton: {
         flexDirection: 'row',
         alignItems: 'center',
+        paddingHorizontal: SPACING.sm + 2,
+        paddingVertical: SPACING.xs + 2,
+        borderRadius: RADIUS.sm,
+        backgroundColor: COLORS.surfaceSecondary,
+    },
+    likedActionButton: {
+        backgroundColor: `${COLORS.error}15`,
     },
     actionText: {
         marginLeft: 6,
-        fontSize: FONT_SIZE.sm,
+        fontSize: FONT_SIZE.sm - 1,
         color: COLORS.textSecondary,
-        fontWeight: '500',
+        fontWeight: '600',
     },
     likedText: {
         color: COLORS.error,
-        fontWeight: '600',
     },
 });
 

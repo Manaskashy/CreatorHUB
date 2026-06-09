@@ -16,7 +16,7 @@ const UserListItem: React.FC<UserListItemProps> = ({ user, onPress }) => {
     };
 
     return (
-        <TouchableOpacity style={styles.container} onPress={onPress} activeOpacity={0.7}>
+        <TouchableOpacity style={styles.container} onPress={onPress} activeOpacity={0.75}>
             <View style={styles.avatarContainer}>
                 {user.photoURL ? (
                     <Image source={{ uri: user.photoURL }} style={styles.avatar} />
@@ -25,13 +25,15 @@ const UserListItem: React.FC<UserListItemProps> = ({ user, onPress }) => {
                         <Text style={styles.avatarText}>{getInitials(user.name)}</Text>
                     </View>
                 )}
+                <View style={styles.statusIndicator} />
             </View>
 
             <View style={styles.details}>
                 <Text style={styles.name}>{user.name}</Text>
+                <Text style={styles.statusText}>Active now</Text>
             </View>
 
-            <Icon name="chevron-forward" size={20} color={COLORS.border} />
+            <Icon name="chevron-forward" size={18} color={COLORS.primaryLight} />
         </TouchableOpacity>
     );
 };
@@ -41,18 +43,21 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         paddingHorizontal: SPACING.md,
-        paddingVertical: SPACING.md,
+        paddingVertical: SPACING.md - 2,
+        backgroundColor: COLORS.surface,
         borderBottomWidth: 1,
         borderBottomColor: COLORS.border,
-        backgroundColor: COLORS.white,
     },
     avatarContainer: {
         marginRight: SPACING.md,
+        position: 'relative',
     },
     avatar: {
         width: 48,
         height: 48,
         borderRadius: RADIUS.full,
+        borderWidth: 1.5,
+        borderColor: COLORS.primaryLight,
     },
     avatarPlaceholder: {
         width: 48,
@@ -61,11 +66,24 @@ const styles = StyleSheet.create({
         backgroundColor: COLORS.primary,
         justifyContent: 'center',
         alignItems: 'center',
+        borderWidth: 1.5,
+        borderColor: COLORS.primaryLight,
     },
     avatarText: {
         color: COLORS.white,
         fontSize: FONT_SIZE.md,
         fontWeight: 'bold',
+    },
+    statusIndicator: {
+        position: 'absolute',
+        bottom: 1,
+        right: 1,
+        width: 12,
+        height: 12,
+        borderRadius: RADIUS.full,
+        backgroundColor: COLORS.success,
+        borderWidth: 2,
+        borderColor: COLORS.surface,
     },
     details: {
         flex: 1,
@@ -75,6 +93,12 @@ const styles = StyleSheet.create({
         fontSize: FONT_SIZE.md,
         fontWeight: '600',
         color: COLORS.text,
+        letterSpacing: 0.1,
+    },
+    statusText: {
+        fontSize: FONT_SIZE.xs,
+        color: COLORS.textSecondary,
+        marginTop: 2,
     },
 });
 

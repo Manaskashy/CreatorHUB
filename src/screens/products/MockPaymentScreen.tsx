@@ -14,7 +14,7 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import AppInput from '../../components/AppInput';
 import AppButton from '../../components/AppButton';
-import { COLORS, FONT_SIZE, RADIUS, SPACING } from '../../theme';
+import { COLORS, FONT_SIZE, RADIUS, SPACING, SHADOWS } from '../../theme';
 
 const MockPaymentScreen = ({ route, navigation }: any) => {
     const { product } = route.params;
@@ -117,16 +117,16 @@ const MockPaymentScreen = ({ route, navigation }: any) => {
     return (
         <KeyboardAvoidingView
             style={styles.container}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
-            <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+            <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
                 {/* Product Summary Header */}
                 <View style={styles.productCard}>
                     {product.imageURL ? (
                         <Image source={{ uri: product.imageURL }} style={styles.productImage} resizeMode="cover" />
                     ) : (
                         <View style={styles.productImagePlaceholder}>
-                            <Icon name="bag-handle" size={28} color={COLORS.primary} />
+                            <Icon name="bag-handle" size={24} color={COLORS.primaryLight} />
                         </View>
                     )}
                     <View style={styles.productDetails}>
@@ -146,8 +146,8 @@ const MockPaymentScreen = ({ route, navigation }: any) => {
                         }}
                         activeOpacity={0.8}
                     >
-                        <Icon name="card-outline" size={20} color={paymentMethod === 'card' ? COLORS.white : COLORS.textSecondary} />
-                        <Text style={[styles.tabText, paymentMethod === 'card' && styles.activeTabText]}>Card</Text>
+                        <Icon name="card-outline" size={18} color={paymentMethod === 'card' ? COLORS.white : COLORS.textSecondary} />
+                        <Text style={[styles.tabText, paymentMethod === 'card' && styles.activeTabText]}>Credit Card</Text>
                     </TouchableOpacity>
                     
                     <TouchableOpacity
@@ -158,8 +158,8 @@ const MockPaymentScreen = ({ route, navigation }: any) => {
                         }}
                         activeOpacity={0.8}
                     >
-                        <Icon name="phone-portrait-outline" size={20} color={paymentMethod === 'upi' ? COLORS.white : COLORS.textSecondary} />
-                        <Text style={[styles.tabText, paymentMethod === 'upi' && styles.activeTabText]}>UPI / Net</Text>
+                        <Icon name="qr-code-outline" size={18} color={paymentMethod === 'upi' ? COLORS.white : COLORS.textSecondary} />
+                        <Text style={[styles.tabText, paymentMethod === 'upi' && styles.activeTabText]}>UPI Pay</Text>
                     </TouchableOpacity>
                 </View>
 
@@ -167,11 +167,11 @@ const MockPaymentScreen = ({ route, navigation }: any) => {
                 <View style={styles.formContainer}>
                     <View style={styles.formHeaderRow}>
                         <Text style={styles.formTitle}>
-                            {paymentMethod === 'card' ? 'Credit / Debit Card' : 'UPI Instant Pay'}
+                            {paymentMethod === 'card' ? 'Card Details' : 'UPI Instant Pay'}
                         </Text>
                         <TouchableOpacity style={styles.autofillBtn} onPress={handleAutofill} activeOpacity={0.7}>
-                            <Icon name="flash-outline" size={14} color={COLORS.primary} />
-                            <Text style={styles.autofillText}>Demo Auto-fill</Text>
+                            <Icon name="flash" size={12} color={COLORS.primaryLight} />
+                            <Text style={styles.autofillText}>Demo Fill</Text>
                         </TouchableOpacity>
                     </View>
 
@@ -220,7 +220,7 @@ const MockPaymentScreen = ({ route, navigation }: any) => {
                                 }}
                             />
 
-                            {cardError ? <Text style={styles.errorText}>{cardError}</Text> : null}
+                            {cardError ? <Text style={styles.errorText}>⚠️ {cardError}</Text> : null}
                         </View>
                     ) : (
                         <View>
@@ -236,18 +236,18 @@ const MockPaymentScreen = ({ route, navigation }: any) => {
                             />
                             
                             <Text style={styles.upiSubtext}>
-                                Popular formats: username@okhdfcbank, mobile@paytm, user@ybl
+                                Supported formats: mobile@upi, user@okhdfcbank, name@paytm
                             </Text>
 
-                            {upiError ? <Text style={styles.errorText}>{upiError}</Text> : null}
+                            {upiError ? <Text style={styles.errorText}>⚠️ {upiError}</Text> : null}
                         </View>
                     )}
                 </View>
 
                 {/* Secure Badge */}
                 <View style={styles.secureBadge}>
-                    <Icon name="shield-checkmark" size={18} color={COLORS.success} />
-                    <Text style={styles.secureText}>256-bit SSL Secure Encrypted Payment Gateway</Text>
+                    <Icon name="shield-checkmark" size={16} color={COLORS.success} />
+                    <Text style={styles.secureText}>256-bit SSL Secure Encrypted Transaction</Text>
                 </View>
 
                 {/* Checkout Payment Button */}
@@ -255,6 +255,7 @@ const MockPaymentScreen = ({ route, navigation }: any) => {
                     title={`Pay Securely ₹${Number(product.price).toLocaleString()}`}
                     onPress={handlePay}
                     style={styles.payButton}
+                    glow
                 />
             </ScrollView>
 
@@ -262,12 +263,12 @@ const MockPaymentScreen = ({ route, navigation }: any) => {
             <Modal transparent visible={isProcessing} animationType="fade">
                 <View style={styles.modalOverlay}>
                     <View style={styles.modalCard}>
-                        <ActivityIndicator size="large" color={COLORS.primary} />
+                        <ActivityIndicator size="large" color={COLORS.primaryLight} />
                         <Text style={styles.modalTitle}>Processing Payment</Text>
                         <Text style={styles.modalSubtext}>{processingStep}</Text>
                         <View style={styles.modalSecurityNotice}>
-                            <Icon name="lock-closed" size={14} color={COLORS.textSecondary} />
-                            <Text style={styles.modalSecurityText}>Do not refresh or go back</Text>
+                            <Icon name="lock-closed" size={12} color={COLORS.textSecondary} />
+                            <Text style={styles.modalSecurityText}>Do not refresh or exit the screen</Text>
                         </View>
                     </View>
                 </View>
@@ -288,11 +289,12 @@ const styles = StyleSheet.create({
     productCard: {
         flexDirection: 'row',
         backgroundColor: COLORS.surface,
-        borderRadius: RADIUS.md,
+        borderRadius: RADIUS.md + 2,
         padding: SPACING.md,
         borderWidth: 1,
         borderColor: COLORS.border,
         marginBottom: SPACING.md,
+        ...SHADOWS.soft,
     },
     productImage: {
         width: 64,
@@ -303,9 +305,11 @@ const styles = StyleSheet.create({
         width: 64,
         height: 64,
         borderRadius: RADIUS.sm,
-        backgroundColor: COLORS.border,
+        backgroundColor: COLORS.surfaceSecondary,
         justifyContent: 'center',
         alignItems: 'center',
+        borderWidth: 1,
+        borderColor: COLORS.border,
     },
     productDetails: {
         flex: 1,
@@ -313,7 +317,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     productTitle: {
-        fontSize: FONT_SIZE.md,
+        fontSize: FONT_SIZE.md - 1,
         fontWeight: '700',
         color: COLORS.text,
     },
@@ -325,7 +329,7 @@ const styles = StyleSheet.create({
     productPrice: {
         fontSize: FONT_SIZE.md,
         fontWeight: '700',
-        color: COLORS.primary,
+        color: COLORS.primaryLight,
         marginTop: 4,
     },
     tabContainer: {
@@ -343,13 +347,13 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         paddingVertical: 12,
-        borderRadius: RADIUS.sm,
+        borderRadius: RADIUS.sm + 2,
     },
     activeTab: {
         backgroundColor: COLORS.primary,
     },
     tabText: {
-        fontSize: FONT_SIZE.sm,
+        fontSize: FONT_SIZE.sm - 1,
         fontWeight: '600',
         color: COLORS.textSecondary,
         marginLeft: 6,
@@ -358,12 +362,13 @@ const styles = StyleSheet.create({
         color: COLORS.white,
     },
     formContainer: {
-        backgroundColor: COLORS.white,
+        backgroundColor: COLORS.surface,
         borderWidth: 1,
         borderColor: COLORS.border,
-        borderRadius: RADIUS.md,
-        padding: SPACING.md,
+        borderRadius: RADIUS.lg,
+        padding: SPACING.md + 2,
         marginBottom: SPACING.md,
+        ...SHADOWS.soft,
     },
     formHeaderRow: {
         flexDirection: 'row',
@@ -372,14 +377,14 @@ const styles = StyleSheet.create({
         marginBottom: SPACING.md,
     },
     formTitle: {
-        fontSize: FONT_SIZE.md,
+        fontSize: FONT_SIZE.md - 1,
         fontWeight: '700',
         color: COLORS.text,
     },
     autofillBtn: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: `${COLORS.primary}15`,
+        backgroundColor: `${COLORS.primary}20`,
         paddingHorizontal: 10,
         paddingVertical: 6,
         borderRadius: RADIUS.sm,
@@ -387,7 +392,7 @@ const styles = StyleSheet.create({
     autofillText: {
         fontSize: FONT_SIZE.xs,
         fontWeight: '600',
-        color: COLORS.primary,
+        color: COLORS.primaryLight,
         marginLeft: 4,
     },
     row: {
@@ -407,13 +412,13 @@ const styles = StyleSheet.create({
         fontSize: FONT_SIZE.xs,
         color: COLORS.textSecondary,
         marginLeft: 6,
-        fontWeight: '500',
+        fontWeight: '600',
     },
     errorText: {
         fontSize: FONT_SIZE.xs,
         color: COLORS.error,
         marginTop: SPACING.xs,
-        fontWeight: '500',
+        fontWeight: '600',
     },
     payButton: {
         marginTop: SPACING.md,
@@ -422,32 +427,29 @@ const styles = StyleSheet.create({
     upiSubtext: {
         fontSize: FONT_SIZE.xs - 1,
         color: COLORS.textSecondary,
-        marginTop: -SPACING.sm,
+        marginTop: -SPACING.sm + 2,
         marginBottom: SPACING.sm,
-        fontStyle: 'italic',
     },
     modalOverlay: {
         flex: 1,
-        backgroundColor: 'rgba(0,0,0,0.6)',
+        backgroundColor: COLORS.overlay,
         justifyContent: 'center',
         alignItems: 'center',
         padding: SPACING.lg,
     },
     modalCard: {
-        backgroundColor: COLORS.white,
+        backgroundColor: COLORS.surface,
         borderRadius: RADIUS.lg,
+        borderWidth: 1,
+        borderColor: COLORS.border,
         padding: SPACING.xl,
         alignItems: 'center',
         width: '100%',
-        maxWidth: 320,
-        shadowColor: COLORS.black,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.25,
-        shadowRadius: 10,
-        elevation: 8,
+        maxWidth: 300,
+        ...SHADOWS.medium,
     },
     modalTitle: {
-        fontSize: FONT_SIZE.lg,
+        fontSize: FONT_SIZE.md + 1,
         fontWeight: '700',
         color: COLORS.text,
         marginTop: SPACING.md,
@@ -462,7 +464,7 @@ const styles = StyleSheet.create({
     modalSecurityNotice: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: COLORS.surface,
+        backgroundColor: COLORS.surfaceSecondary,
         paddingHorizontal: 12,
         paddingVertical: 6,
         borderRadius: RADIUS.sm,

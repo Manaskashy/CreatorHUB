@@ -12,10 +12,10 @@ import {
 import Icon from 'react-native-vector-icons/Ionicons';
 import useChat from '../../hooks/useChat';
 import ChatBubble from '../../components/ChatBubble';
-import { COLORS, RADIUS, SPACING } from '../../theme';
+import { COLORS, RADIUS, SPACING, SHADOWS } from '../../theme';
 
 const ChatScreen = ({ route }: any) => {
-    const { chatId, userName } = route.params;
+    const { chatId } = route.params;
     const { messages, handleSend, currentUser } = useChat(chatId);
     const [inputText, setInputText] = useState('');
 
@@ -43,6 +43,7 @@ const ChatScreen = ({ route }: any) => {
                     )}
                     inverted
                     contentContainerStyle={styles.listContent}
+                    showsVerticalScrollIndicator={false}
                 />
 
                 {/* Bottom Input Area */}
@@ -50,18 +51,21 @@ const ChatScreen = ({ route }: any) => {
                     <TextInput
                         style={styles.textInput}
                         placeholder="Type a message..."
-                        placeholderTextColor="#999"
+                        placeholderTextColor={COLORS.placeholder}
                         value={inputText}
                         onChangeText={setInputText}
                         multiline
+                        maxLength={1000}
                     />
                     <TouchableOpacity
-                        style={[styles.sendButton, !inputText.trim() && styles.disabledSendButton]}
+                        style={[styles.sendButton, !inputText.trim() && styles.disabledSendButton, inputText.trim() && SHADOWS.glow]}
                         onPress={onSubmit}
                         disabled={!inputText.trim()}
                         activeOpacity={0.8}
+                        accessibilityLabel="Send message"
+                        accessibilityRole="button"
                     >
-                        <Icon name="send" size={20} color={COLORS.white} />
+                        <Icon name="send-sharp" size={18} color={COLORS.white} />
                     </TouchableOpacity>
                 </View>
             </KeyboardAvoidingView>
@@ -84,34 +88,36 @@ const styles = StyleSheet.create({
     inputContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        padding: SPACING.sm,
+        paddingHorizontal: SPACING.md,
+        paddingVertical: SPACING.sm,
         borderTopWidth: 1,
         borderTopColor: COLORS.border,
-        backgroundColor: COLORS.white,
+        backgroundColor: COLORS.surface,
     },
     textInput: {
         flex: 1,
         borderWidth: 1,
         borderColor: COLORS.border,
-        borderRadius: RADIUS.full,
+        borderRadius: RADIUS.lg,
         paddingHorizontal: SPACING.md,
-        paddingVertical: Platform.OS === 'ios' ? 10 : 6,
+        paddingVertical: Platform.OS === 'ios' ? 12 : 8,
         marginRight: SPACING.sm,
         fontSize: 15,
         color: COLORS.text,
         maxHeight: 100,
-        backgroundColor: COLORS.surface,
+        backgroundColor: COLORS.surfaceSecondary,
     },
     sendButton: {
-        width: 42,
-        height: 42,
+        width: 44,
+        height: 44,
         borderRadius: RADIUS.full,
         backgroundColor: COLORS.primary,
         justifyContent: 'center',
         alignItems: 'center',
     },
     disabledSendButton: {
-        opacity: 0.5,
+        opacity: 0.4,
+        backgroundColor: COLORS.surfaceSecondary,
     },
 });
 

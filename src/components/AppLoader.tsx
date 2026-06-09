@@ -5,7 +5,7 @@ import { COLORS } from '../theme';
 const AppLoader: React.FC = () => {
     return (
         <View style={styles.container}>
-            <ActivityIndicator size="large" color={COLORS.primary} />
+            <ActivityIndicator size="large" color={COLORS.primaryLight} />
         </View>
     );
 };

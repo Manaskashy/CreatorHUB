@@ -12,7 +12,7 @@ const ProductStack = () => {
     return (
         <Stack.Navigator
             screenOptions={{
-                headerStyle: { backgroundColor: COLORS.white },
+                headerStyle: { backgroundColor: COLORS.surface },
                 headerTintColor: COLORS.text,
                 headerTitleStyle: { fontWeight: '700' },
                 headerShadowVisible: false,

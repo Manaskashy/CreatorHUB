@@ -13,7 +13,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import useAddProduct from '../../hooks/useAddProduct';
 import AppInput from '../../components/AppInput';
 import AppButton from '../../components/AppButton';
-import { COLORS, FONT_SIZE, RADIUS, SPACING } from '../../theme';
+import { COLORS, FONT_SIZE, RADIUS, SPACING, SHADOWS } from '../../theme';
 
 const AddProductScreen = ({ navigation }: any) => {
     const {
@@ -31,47 +31,51 @@ const AddProductScreen = ({ navigation }: any) => {
     return (
         <KeyboardAvoidingView
             style={styles.container}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
             <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
-                <Text style={styles.sectionTitle}>List a New Product 🛍️</Text>
-                
-                <AppInput
-                    label="Product Title"
-                    placeholder="e.g. Premium Lightroom Presets Bundle"
-                    value={title}
-                    onChangeText={setTitle}
-                />
+                <View style={styles.card}>
+                    <Text style={styles.sectionTitle}>Product Details 🛍️</Text>
+                    
+                    <AppInput
+                        label="Product Title"
+                        placeholder="e.g. Premium Lightroom Presets Bundle"
+                        value={title}
+                        onChangeText={setTitle}
+                    />
 
-                <AppInput
-                    label="Price (INR / ₹)"
-                    placeholder="e.g. 499"
-                    value={price}
-                    onChangeText={setPrice}
-                    keyboardType="numeric"
-                />
+                    <AppInput
+                        label="Price (INR / ₹)"
+                        placeholder="e.g. 499"
+                        value={price}
+                        onChangeText={setPrice}
+                        keyboardType="numeric"
+                    />
 
-                <Text style={styles.imageLabel}>Product Image (Optional)</Text>
-                {imageUri ? (
-                    <View style={styles.imageContainer}>
-                        <Image source={{ uri: imageUri }} style={styles.previewImage} resizeMode="cover" />
-                        <TouchableOpacity style={styles.removeButton} onPress={removeImage} activeOpacity={0.8}>
-                            <Icon name="close" size={20} color={COLORS.white} />
+                    <Text style={styles.imageLabel}>Product Image (Optional)</Text>
+                    {imageUri ? (
+                        <View style={styles.imageContainer}>
+                            <Image source={{ uri: imageUri }} style={styles.previewImage} resizeMode="cover" />
+                            <TouchableOpacity style={styles.removeButton} onPress={removeImage} activeOpacity={0.8}>
+                                <Icon name="close" size={20} color={COLORS.white} />
+                            </TouchableOpacity>
+                        </View>
+                    ) : (
+                        <TouchableOpacity style={styles.attachButton} onPress={pickImage} activeOpacity={0.7}>
+                            <Icon name="camera-outline" size={32} color={COLORS.primaryLight} />
+                            <Text style={styles.attachText}>Select Product Photo</Text>
+                            <Text style={styles.attachSubtext}>Supports PNG, JPG, or JPEG formats</Text>
                         </TouchableOpacity>
-                    </View>
-                ) : (
-                    <TouchableOpacity style={styles.attachButton} onPress={pickImage} activeOpacity={0.7}>
-                        <Icon name="camera-outline" size={28} color={COLORS.primary} />
-                        <Text style={styles.attachText}>Select Product Photo</Text>
-                    </TouchableOpacity>
-                )}
+                    )}
 
-                <AppButton
-                    title="List Product in Shop"
-                    loading={loading}
-                    onPress={() => handleSubmit(() => navigation.goBack())}
-                    style={styles.submitButton}
-                />
+                    <AppButton
+                        title="List Product in Shop"
+                        loading={loading}
+                        onPress={() => handleSubmit(() => navigation.goBack())}
+                        style={styles.submitButton}
+                        glow
+                    />
+                </View>
             </ScrollView>
         </KeyboardAvoidingView>
     );
@@ -86,8 +90,16 @@ const styles = StyleSheet.create({
         padding: SPACING.md,
         flexGrow: 1,
     },
+    card: {
+        backgroundColor: COLORS.surface,
+        borderRadius: RADIUS.lg,
+        padding: SPACING.md,
+        borderWidth: 1,
+        borderColor: COLORS.border,
+        ...SHADOWS.soft,
+    },
     sectionTitle: {
-        fontSize: FONT_SIZE.lg,
+        fontSize: FONT_SIZE.lg - 2,
         fontWeight: '700',
         color: COLORS.text,
         marginBottom: SPACING.md,
@@ -96,29 +108,35 @@ const styles = StyleSheet.create({
         fontSize: FONT_SIZE.sm,
         color: COLORS.textSecondary,
         marginBottom: SPACING.xs,
-        fontWeight: '500',
+        fontWeight: '600',
+        letterSpacing: 0.2,
     },
     attachButton: {
-        height: 150,
         alignItems: 'center',
         justifyContent: 'center',
         borderWidth: 1.5,
-        borderColor: COLORS.primary,
+        borderColor: COLORS.border,
         borderStyle: 'dashed',
         borderRadius: RADIUS.md,
-        padding: SPACING.md,
-        marginVertical: SPACING.sm,
-        backgroundColor: COLORS.surface,
+        paddingVertical: SPACING.xl,
+        paddingHorizontal: SPACING.md,
+        marginVertical: SPACING.xs,
+        backgroundColor: COLORS.surfaceSecondary,
     },
     attachText: {
-        fontSize: FONT_SIZE.sm,
+        fontSize: FONT_SIZE.sm + 1,
         fontWeight: '600',
-        color: COLORS.primary,
+        color: COLORS.primaryLight,
         marginTop: SPACING.xs,
+    },
+    attachSubtext: {
+        fontSize: FONT_SIZE.xs,
+        color: COLORS.textSecondary,
+        marginTop: 4,
     },
     imageContainer: {
         position: 'relative',
-        marginVertical: SPACING.sm,
+        marginVertical: SPACING.xs,
         borderRadius: RADIUS.md,
         overflow: 'hidden',
         borderWidth: 1,

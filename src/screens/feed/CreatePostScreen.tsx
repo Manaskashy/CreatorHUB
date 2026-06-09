@@ -13,7 +13,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import useCreatePost from '../../hooks/useCreatePost';
 import AppInput from '../../components/AppInput';
 import AppButton from '../../components/AppButton';
-import { COLORS, FONT_SIZE, RADIUS, SPACING } from '../../theme';
+import { COLORS, FONT_SIZE, RADIUS, SPACING, SHADOWS } from '../../theme';
 
 const CreatePostScreen = ({ navigation }: any) => {
     const {
@@ -29,40 +29,45 @@ const CreatePostScreen = ({ navigation }: any) => {
     return (
         <KeyboardAvoidingView
             style={styles.container}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
             <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
-                <Text style={styles.label}>What's on your mind?</Text>
-                
-                <AppInput
-                    placeholder="Share your thoughts, update your fans, or start a discussion..."
-                    value={text}
-                    onChangeText={setText}
-                    multiline
-                    numberOfLines={5}
-                    style={styles.input}
-                />
+                <View style={styles.card}>
+                    <Text style={styles.label}>Compose Post ✍️</Text>
+                    
+                    <AppInput
+                        placeholder="What's on your mind? Share updates, insights, or questions..."
+                        value={text}
+                        onChangeText={setText}
+                        multiline
+                        numberOfLines={6}
+                        style={styles.input}
+                    />
 
-                {imageUri ? (
-                    <View style={styles.imageContainer}>
-                        <Image source={{ uri: imageUri }} style={styles.previewImage} />
-                        <TouchableOpacity style={styles.removeButton} onPress={removeImage} activeOpacity={0.8}>
-                            <Icon name="close" size={20} color={COLORS.white} />
+                    <Text style={styles.mediaLabel}>Media Attachment</Text>
+                    {imageUri ? (
+                        <View style={styles.imageContainer}>
+                            <Image source={{ uri: imageUri }} style={styles.previewImage} resizeMode="cover" />
+                            <TouchableOpacity style={styles.removeButton} onPress={removeImage} activeOpacity={0.8}>
+                                <Icon name="close" size={20} color={COLORS.white} />
+                            </TouchableOpacity>
+                        </View>
+                    ) : (
+                        <TouchableOpacity style={styles.attachButton} onPress={pickImage} activeOpacity={0.7}>
+                            <Icon name="image-outline" size={32} color={COLORS.primaryLight} />
+                            <Text style={styles.attachText}>Add a gorgeous photo</Text>
+                            <Text style={styles.attachSubtext}>Supports PNG, JPG, or JPEG</Text>
                         </TouchableOpacity>
-                    </View>
-                ) : (
-                    <TouchableOpacity style={styles.attachButton} onPress={pickImage} activeOpacity={0.7}>
-                        <Icon name="image-outline" size={24} color={COLORS.primary} />
-                        <Text style={styles.attachText}>Add a gorgeous photo</Text>
-                    </TouchableOpacity>
-                )}
+                    )}
 
-                <AppButton
-                    title="Publish Post"
-                    loading={loading}
-                    onPress={() => handleSubmit(() => navigation.goBack())}
-                    style={styles.submitButton}
-                />
+                    <AppButton
+                        title="Publish to Feed"
+                        loading={loading}
+                        onPress={() => handleSubmit(() => navigation.goBack())}
+                        style={styles.submitButton}
+                        glow
+                    />
+                </View>
             </ScrollView>
         </KeyboardAvoidingView>
     );
@@ -77,38 +82,62 @@ const styles = StyleSheet.create({
         padding: SPACING.md,
         flexGrow: 1,
     },
+    card: {
+        backgroundColor: COLORS.surface,
+        borderRadius: RADIUS.lg,
+        padding: SPACING.md,
+        borderWidth: 1,
+        borderColor: COLORS.border,
+        ...SHADOWS.soft,
+    },
     label: {
-        fontSize: FONT_SIZE.md,
-        fontWeight: '600',
+        fontSize: FONT_SIZE.lg - 2,
+        fontWeight: '700',
         color: COLORS.text,
-        marginBottom: SPACING.sm,
+        marginBottom: SPACING.md,
+    },
+    mediaLabel: {
+        fontSize: FONT_SIZE.sm,
+        fontWeight: '600',
+        color: COLORS.textSecondary,
+        marginBottom: SPACING.xs,
+        marginTop: SPACING.sm,
     },
     input: {
         minHeight: 120,
         textAlignVertical: 'top',
+        fontSize: FONT_SIZE.md - 1,
     },
     attachButton: {
-        flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
         borderWidth: 1.5,
-        borderColor: COLORS.primary,
+        borderColor: COLORS.border,
         borderStyle: 'dashed',
         borderRadius: RADIUS.md,
-        padding: SPACING.md,
-        marginVertical: SPACING.md,
+        paddingVertical: SPACING.xl,
+        paddingHorizontal: SPACING.md,
+        marginVertical: SPACING.xs,
+        backgroundColor: COLORS.surfaceSecondary,
     },
     attachText: {
-        fontSize: FONT_SIZE.sm,
+        fontSize: FONT_SIZE.sm + 1,
         fontWeight: '600',
-        color: COLORS.primary,
-        marginLeft: SPACING.sm,
+        color: COLORS.primaryLight,
+        marginTop: SPACING.xs,
+    },
+    attachSubtext: {
+        fontSize: FONT_SIZE.xs,
+        color: COLORS.textSecondary,
+        marginTop: 4,
     },
     imageContainer: {
         position: 'relative',
-        marginVertical: SPACING.md,
+        marginVertical: SPACING.xs,
         borderRadius: RADIUS.md,
         overflow: 'hidden',
+        borderWidth: 1,
+        borderColor: COLORS.border,
     },
     previewImage: {
         width: '100%',
@@ -126,7 +155,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     submitButton: {
-        marginTop: SPACING.md,
+        marginTop: SPACING.lg,
     },
 });
 

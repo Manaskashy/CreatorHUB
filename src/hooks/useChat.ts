@@ -24,7 +24,7 @@ const useChat = (chatId: string) => {
 
     const handleSend = async (text: string): Promise<void> => {
         if (!text.trim() || !user) return;
-        
+
         const tempId = `opt_${Date.now()}`;
         const newOptMsg: Message = {
             id: tempId,

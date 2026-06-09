@@ -28,15 +28,15 @@ const MainTabs = () => {
 
                     return <Icon name={iconName} size={size} color={color} />;
                 },
-                tabBarActiveTintColor: COLORS.primary,
+                tabBarActiveTintColor: COLORS.primaryLight,
                 tabBarInactiveTintColor: COLORS.textSecondary,
                 tabBarStyle: {
-                    backgroundColor: COLORS.white,
+                    backgroundColor: COLORS.surface,
                     borderTopWidth: 1,
                     borderTopColor: COLORS.border,
-                    height: 60,
-                    paddingBottom: 8,
-                    paddingTop: 8,
+                    height: 64,
+                    paddingBottom: 10,
+                    paddingTop: 10,
                 },
                 headerShown: false,
             })}
@@ -62,7 +62,7 @@ const MainTabs = () => {
                 options={{ 
                     headerShown: true, 
                     title: 'Profile',
-                    headerStyle: { backgroundColor: COLORS.white },
+                    headerStyle: { backgroundColor: COLORS.surface },
                     headerTintColor: COLORS.text,
                     headerTitleStyle: { fontWeight: '700' },
                     headerShadowVisible: false,

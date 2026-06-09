@@ -60,7 +60,7 @@ export const subscribeToMessages = (chatId: string, callback: (messages: Message
 export const getAllUsers = async (currentUid: string): Promise<ChatUser[]> => {
     const snapshot = await firestore().collection('users').get();
     const usersList: ChatUser[] = [];
-    
+
     snapshot.forEach((doc) => {
         const data = doc.data();
         if (data.uid !== currentUid) {
@@ -71,6 +71,6 @@ export const getAllUsers = async (currentUid: string): Promise<ChatUser[]> => {
             });
         }
     });
-    
+
     return usersList;
 };

@@ -1,12 +1,21 @@
 import React, { useEffect, useState } from 'react';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { View } from 'react-native';
 import auth from '@react-native-firebase/auth';
 import useAuthStore from '../store/authStore';
 import AuthStack from './AuthStack';
 import AppLoader from '../components/AppLoader';
+import { COLORS } from '../theme';
 
 import MainTabs from './MainTabs';
+
+const NavigationTheme = {
+    ...DefaultTheme,
+    colors: {
+        ...DefaultTheme.colors,
+        background: COLORS.background,
+    },
+};
 
 const AppNavigator = () => {
     const { user, setUser } = useAuthStore();
@@ -34,7 +43,7 @@ const AppNavigator = () => {
     if (initializing) return <AppLoader />;
 
     return (
-        <NavigationContainer>
+        <NavigationContainer theme={NavigationTheme}>
             {user ? <MainTabs /> : <AuthStack />}
         </NavigationContainer>
     );

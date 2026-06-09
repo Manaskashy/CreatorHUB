@@ -24,23 +24,27 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         padding: SPACING.xl,
+        backgroundColor: 'transparent',
     },
     icon: {
-        fontSize: 64,
+        fontSize: 56,
         marginBottom: SPACING.md,
+        opacity: 0.85,
     },
     title: {
         fontSize: FONT_SIZE.lg,
-        fontWeight: '600',
+        fontWeight: '700',
         color: COLORS.text,
         marginBottom: SPACING.sm,
         textAlign: 'center',
+        letterSpacing: 0.2,
     },
     subtitle: {
         fontSize: FONT_SIZE.sm,
         color: COLORS.textSecondary,
         textAlign: 'center',
         lineHeight: 22,
+        paddingHorizontal: SPACING.md,
     },
 });
 

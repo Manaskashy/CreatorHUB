@@ -6,7 +6,7 @@ import UserListItem from '../../components/UserListItem';
 import AppLoader from '../../components/AppLoader';
 import EmptyState from '../../components/EmptyState';
 import { getChatId } from '../../services/chatService';
-import { COLORS } from '../../theme';
+import { COLORS, SPACING } from '../../theme';
 
 const ChatListScreen = ({ navigation }: any) => {
     const { user: currentUser } = useAuthStore();
@@ -36,12 +36,15 @@ const ChatListScreen = ({ navigation }: any) => {
                     />
                 )}
                 contentContainerStyle={styles.listContent}
+                showsVerticalScrollIndicator={false}
                 ListEmptyComponent={
-                    <EmptyState
-                        icon="💬"
-                        title="No other users yet"
-                        subtitle="When other creators join CreatorHub, they will appear here so you can start a chat!"
-                    />
+                    <View style={styles.emptyContainer}>
+                        <EmptyState
+                            icon="💬"
+                            title="No other users yet"
+                            subtitle="When other creators join CreatorHub, they will appear here so you can start a chat!"
+                        />
+                    </View>
                 }
             />
         </View>
@@ -51,10 +54,15 @@ const ChatListScreen = ({ navigation }: any) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: COLORS.surface,
+        backgroundColor: COLORS.background,
     },
     listContent: {
         flexGrow: 1,
+    },
+    emptyContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        paddingVertical: 100,
     },
 });
 

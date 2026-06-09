@@ -1,11 +1,11 @@
 import React from 'react';
-import { View, StyleSheet, FlatList, TouchableOpacity, Text } from 'react-native';
+import { View, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import useFeed from '../../hooks/useFeed';
 import PostCard from '../../components/PostCard';
 import AppLoader from '../../components/AppLoader';
 import EmptyState from '../../components/EmptyState';
-import { COLORS, RADIUS, SPACING } from '../../theme';
+import { COLORS, RADIUS, SPACING, SHADOWS } from '../../theme';
 
 const FeedScreen = ({ navigation }: any) => {
     const { posts, loading, handleLike, currentUser } = useFeed();
@@ -27,22 +27,27 @@ const FeedScreen = ({ navigation }: any) => {
                     />
                 )}
                 contentContainerStyle={styles.listContent}
+                showsVerticalScrollIndicator={false}
                 ListEmptyComponent={
-                    <EmptyState
-                        icon="📝"
-                        title="No posts yet"
-                        subtitle="Be the first to share something with the CreatorHub community!"
-                    />
+                    <View style={styles.emptyContainer}>
+                        <EmptyState
+                            icon="📝"
+                            title="No posts yet"
+                            subtitle="Be the first to share something with the CreatorHub community!"
+                        />
+                    </View>
                 }
             />
             
-            {/* Floating Action Button */}
+            {/* Glowing Floating Action Button */}
             <TouchableOpacity
                 style={styles.fab}
                 activeOpacity={0.8}
                 onPress={() => navigation.navigate('CreatePost')}
+                accessibilityLabel="Create new post"
+                accessibilityRole="button"
             >
-                <Icon name="add" size={28} color={COLORS.white} />
+                <Icon name="create-sharp" size={26} color={COLORS.white} />
             </TouchableOpacity>
         </View>
     );
@@ -51,11 +56,16 @@ const FeedScreen = ({ navigation }: any) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: COLORS.surface,
+        backgroundColor: COLORS.background,
     },
     listContent: {
         padding: SPACING.md,
         flexGrow: 1,
+    },
+    emptyContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        paddingVertical: 100,
     },
     fab: {
         position: 'absolute',
@@ -67,11 +77,7 @@ const styles = StyleSheet.create({
         backgroundColor: COLORS.primary,
         justifyContent: 'center',
         alignItems: 'center',
-        shadowColor: COLORS.black,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 5,
-        elevation: 6,
+        ...SHADOWS.glow,
     },
 });
 
